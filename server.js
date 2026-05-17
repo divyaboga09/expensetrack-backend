@@ -16,6 +16,10 @@ const readDB = () => {
 
 const writeDB = (data) => fs.writeFileSync(DB_FILE, JSON.stringify(data));
 
+app.get('/', (req, res) => {
+  res.json({ message: 'ExpenseTrack API is running!' });
+});
+
 app.get('/api/v1/transactions', (req, res) => {
   const data = readDB();
   res.json({ success: true, data: data.reverse() });
